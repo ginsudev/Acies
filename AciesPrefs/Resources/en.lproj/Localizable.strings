@@ -1,0 +1,11 @@
+/*
+  Localizable.strings
+  AciesPrefs
+*/
+
+"APPEARANCE" = "Appearance";
+"BACKGROUND" = "Background";
+"BACKGROUND_DESC" = "Use colours from the album artwork.";
+"BACKGROUND_FOOTER" = "The player is see-through when this is off.";
+"TOP_BAR" = "Top bar";
+"TOP_BAR_DESC" = "Show the playing app, volume and audio output.";
