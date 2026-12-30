@@ -16,8 +16,6 @@ A new media player for the Lock Screen, for iOS 15 and later.
 
 Acies takes the place of iOS's own player, so notifications stay below it as usual. The full-screen artwork from iOS 16 and later is hidden.
 
-[Dodo](https://github.com/ginsudev/Dodo) has a media player of its own, which is shown instead if you use both.
-
 Settings from version 1 are kept.
 
 ## Dependencies
