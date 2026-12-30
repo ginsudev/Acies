@@ -11,7 +11,7 @@ import Foundation
 final class NowPlayingManager {
     @Published private(set) var track = Track()
     @Published private(set) var isPlaying = false
-    @Published private(set) var application: SBApplication?
+    @Published private(set) var application: PlayingApp?
 
     private var changes: AnyCancellable?
 
@@ -45,7 +45,11 @@ final class NowPlayingManager {
     }
 
     private func refresh() {
-        application = SBMediaController.sharedInstance()?.nowPlayingApplication()
+        // Not from `SBMediaController`, which only knows about apps that are running.
+        MRMediaRemoteGetNowPlayingClient(.main) { [weak self] client in
+            guard let application = PlayingApp(client: client) else { return }
+            self?.application = application
+        }
         MRMediaRemoteGetNowPlayingInfo(.main) { [weak self] info in
             guard let info, !info.isEmpty else { return }
             self?.track = Track(info: info)

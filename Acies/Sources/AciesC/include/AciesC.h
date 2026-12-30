@@ -47,9 +47,16 @@ ACIES_WEAK_CLASS @interface SBSBackgroundContentDefinition : NSObject
 @property (nonatomic, readonly, nullable) NSString *displayName;
 @end
 
-@interface SBMediaController : NSObject
+@interface SBApplicationController : NSObject
 + (nullable instancetype)sharedInstance;
-- (nullable SBApplication *)nowPlayingApplication;
+- (nullable SBApplication *)applicationWithBundleIdentifier:(NSString *)identifier;
+@end
+
+/// The process that's playing.
+@interface MRClient : NSObject
+@property (nonatomic, readonly, nullable) NSString *bundleIdentifier;
+@property (nonatomic, readonly, nullable) NSString *parentApplicationBundleIdentifier;
+@property (nonatomic, readonly, nullable) NSString *displayName;
 @end
 
 typedef NS_ENUM(unsigned int, MRCommand) {
@@ -73,12 +80,13 @@ extern NSString *const kMRMediaRemoteNowPlayingInfoTimestamp;
 Boolean MRMediaRemoteSendCommand(MRCommand command, NSDictionary *_Nullable userInfo);
 void MRMediaRemoteSetElapsedTime(double elapsedTime);
 void MRMediaRemoteGetNowPlayingInfo(dispatch_queue_t queue, void (^completion)(NSDictionary *_Nullable info)) NS_SWIFT_DISABLE_ASYNC;
+void MRMediaRemoteGetNowPlayingClient(dispatch_queue_t queue, void (^completion)(MRClient *_Nullable client)) NS_SWIFT_DISABLE_ASYNC;
 void MRMediaRemoteGetNowPlayingApplicationIsPlaying(dispatch_queue_t queue, void (^completion)(Boolean isPlaying)) NS_SWIFT_DISABLE_ASYNC;
 
 #pragma mark - Audio routes
 
 @interface MRAVOutputDevice : NSObject
-/// Empty, unless the device has noise cancellation or transparency.
+/// Only the normal mode, unless the device has others such as noise cancellation or transparency.
 @property (nonatomic, readonly, nullable) NSArray<NSString *> *availableBluetoothListeningModes;
 @property (nonatomic, readonly, nullable) NSString *currentBluetoothListeningMode;
 @end

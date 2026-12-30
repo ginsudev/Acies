@@ -9,7 +9,8 @@ import AciesC
 enum ListeningDeviceResolver {
     static func resolve(_ route: MPAVRoute?) -> MRAVOutputDevice? {
         guard let device = (route as? MPAVOutputDeviceRoute)?.logicalLeaderOutputDevice,
-              device.availableBluetoothListeningModes?.isEmpty == false
+              // Every device has the normal mode, even the speaker.
+              let modes = device.availableBluetoothListeningModes, modes.count > 1
         else { return nil }
         return device
     }

@@ -3,7 +3,6 @@
 //  Acies
 //
 
-import AciesC
 import GSCore
 import UIKit
 
@@ -13,7 +12,8 @@ final class AppInfoView: UIControl {
 
     private let iconView = UIImageView()
     private let nameLabel = UILabel()
-    private var identifier: String?
+    /// The app whose icon is showing.
+    private var iconIdentifier: String?
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -26,8 +26,11 @@ final class AppInfoView: UIControl {
         stack.isUserInteractionEnabled = false
         stack.translatesAutoresizingMaskIntoConstraints = false
         addSubview(stack)
+        // Not required, as the stack makes the icon 0pt wide while it's hidden.
+        let iconWidth = iconView.widthAnchor.constraint(equalTo: iconView.heightAnchor)
+        iconWidth.priority = .defaultHigh
         NSLayoutConstraint.activate([
-            iconView.widthAnchor.constraint(equalTo: iconView.heightAnchor),
+            iconWidth,
             stack.topAnchor.constraint(equalTo: topAnchor),
             stack.bottomAnchor.constraint(equalTo: bottomAnchor),
             stack.leadingAnchor.constraint(equalTo: leadingAnchor),
@@ -47,12 +50,15 @@ final class AppInfoView: UIControl {
         nameLabel.textColor = tintColor
     }
 
-    func show(_ application: SBApplication?) {
-        nameLabel.text = application?.displayName
-        accessibilityLabel = application?.displayName
-        guard identifier == nil || identifier != application?.bundleIdentifier else { return }
-        identifier = application?.bundleIdentifier
-        iconView.image = identifier.flatMap(UIImage.icon) ?? UIImage(systemName: "questionmark.app.fill")
+    func show(_ application: PlayingApp?) {
+        nameLabel.text = application?.name
+        accessibilityLabel = application?.name
+        guard iconIdentifier == nil || iconIdentifier != application?.identifier else { return }
+        let icon = application.flatMap { UIImage.icon(bundleIdentifier: $0.identifier) }
+        iconView.image = icon
+        iconView.isHidden = icon == nil
+        // Only kept if there's an icon, so a missing one is tried again.
+        iconIdentifier = icon == nil ? nil : application?.identifier
     }
 
     @objc private func didTap() {

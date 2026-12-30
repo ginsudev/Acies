@@ -174,7 +174,7 @@ extension PlayerViewController: PlayerViewDelegate {
     }
 
     func playerViewDidTapApplication() {
-        guard let identifier = nowPlaying.application?.bundleIdentifier else { return }
+        guard let identifier = nowPlaying.application?.identifier else { return }
         OpenApplicationUseCase()(identifier)
     }
 
